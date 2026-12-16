@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   Briefcase,
   Building2,
+  Calendar,
   ClipboardList,
   ExternalLink,
   Image as ImageIcon,
@@ -15,6 +16,7 @@ import {
   ShieldCheck,
   Trash2,
 } from 'lucide-react';
+import { CalendarAdminTab } from './CalendarAdminTab';
 import type { CompanyData, GalleryData, LandingData, ServiceData } from '@/lib/api';
 import {
   adminFetch,
@@ -24,7 +26,7 @@ import {
   type AdminUser,
 } from '@/lib/admin-auth';
 
-type Tab = 'overview' | 'company' | 'services' | 'gallery' | 'leads' | 'audit';
+type Tab = 'overview' | 'company' | 'calendar' | 'services' | 'gallery' | 'leads' | 'audit';
 
 interface LeadItem {
   id: string;
@@ -212,6 +214,7 @@ export function AdminDashboard() {
   const navTabs: { id: Tab; label: string; icon: typeof LayoutDashboard; adminOnly?: boolean }[] = [
     { id: 'overview', label: 'Visão Geral', icon: LayoutDashboard },
     { id: 'company', label: 'Empresa & Identidade', icon: Building2 },
+    { id: 'calendar', label: 'Agenda (Calendar)', icon: Calendar },
     { id: 'services', label: 'Serviços', icon: Briefcase },
     { id: 'gallery', label: 'Galeria', icon: ImageIcon },
     { id: 'leads', label: 'Orçamentos', icon: ClipboardList },
@@ -302,13 +305,16 @@ export function AdminDashboard() {
               </div>
             </div>
             <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 text-sm text-slate-300 space-y-2">
-              <p className="font-semibold text-white">Próximos módulos planejados:</p>
-              <p>• Etapa 2: Configuração e sincronização automática com Google Calendar.</p>
+              <p className="font-semibold text-white">Status dos módulos:</p>
+              <p>✅ Etapa 1: Landing Page institucional, Auth/RBAC e CRUD administrativo.</p>
+              <p>✅ Etapa 2: Integração e sincronização com Google Calendar (aba Agenda).</p>
               <p>• Etapa 3: Pipeline semanal de Agentes de IA gratuitos, aprovação e Hero dinâmica.</p>
               <p>• Etapa 4: Integrações YouTube Data API e Instagram Graph API.</p>
             </div>
           </div>
         )}
+
+        {tab === 'calendar' && <CalendarAdminTab user={user} onNotice={setNotice} />}
 
         {tab === 'company' && company && (
           <form onSubmit={handleSaveCompany} className="space-y-5">
