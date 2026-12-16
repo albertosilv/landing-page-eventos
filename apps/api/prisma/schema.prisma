@@ -1,0 +1,215 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  CONTENT_MANAGER
+}
+
+enum EventStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+enum CampaignStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  PUBLISHED
+  REJECTED
+}
+
+enum IntegrationProvider {
+  GOOGLE_CALENDAR
+  YOUTUBE
+  INSTAGRAM
+  AI_SCHEDULER
+}
+
+enum SocialProvider {
+  YOUTUBE
+  INSTAGRAM
+}
+
+enum AgentName {
+  WEEKLY_EVENTS
+  COPYWRITER
+  VISUAL_DESIGNER
+  PUBLISHING
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         UserRole   @default(CONTENT_MANAGER)
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  approvedCampaigns Campaign[] @relation("CampaignApprover")
+  auditLogs         AuditLog[]
+}
+
+model CompanyProfile {
+  id                String   @id @default(cuid())
+  name              String
+  logoUrl           String?
+  tagline           String
+  aboutText         String
+  differentialsJson Json     @default("[]")
+  phone             String
+  whatsapp          String
+  email             String
+  address           String
+  socialLinksJson   Json     @default("{}")
+  brandIdentityJson Json     @default("{}")
+  updatedAt         DateTime @updatedAt
+}
+
+model ServiceItem {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  icon        String   @default("sparkles")
+  order       Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model GalleryItem {
+  id        String   @id @default(cuid())
+  title     String
+  caption   String?
+  imageUrl  String
+  eventDate DateTime?
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model LeadRequest {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  eventType String?
+  message   String
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+}
+
+model Event {
+  id           String      @id @default(cuid())
+  externalId   String      @unique
+  title        String
+  description  String?
+  category     String?
+  startAt      DateTime
+  endAt        DateTime
+  location     String?
+  imageUrl     String?
+  externalLink String?
+  status       EventStatus @default(CONFIRMED)
+  lastSyncedAt DateTime    @default(now())
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([startAt, status])
+}
+
+model Campaign {
+  id              String         @id @default(cuid())
+  weekStart       DateTime
+  weekEnd         DateTime
+  title           String
+  subtitle        String
+  summary         String?
+  ctaText         String         @default("Confira a programação")
+  ctaUrl          String         @default("#eventos")
+  imageUrlDesktop String
+  imageUrlMobile  String?
+  promptUsed      String?
+  selectedEvents  Json           @default("[]")
+  status          CampaignStatus @default(PENDING_APPROVAL)
+  isActiveHero    Boolean        @default(false)
+  approvedById    String?
+  approvedBy      User?          @relation("CampaignApprover", fields: [approvedById], references: [id])
+  publishedAt     DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  agentLogs AgentExecutionLog[]
+
+  @@index([isActiveHero, status])
+}
+
+model AgentExecutionLog {
+  id               String    @id @default(cuid())
+  campaignId       String?
+  campaign         Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  agentName        AgentName
+  provider         String
+  status           String
+  startedAt        DateTime  @default(now())
+  durationMs       Int       @default(0)
+  inputTokens      Int       @default(0)
+  outputTokens     Int       @default(0)
+  estimatedCostUsd Float     @default(0)
+  errorMessage     String?
+  metadataJson     Json?
+
+  @@index([startedAt])
+}
+
+model IntegrationConfig {
+  id               String              @id @default(cuid())
+  provider         IntegrationProvider @unique
+  enabled          Boolean             @default(false)
+  configJson       Json                @default("{}")
+  encryptedSecrets String?
+  itemsLimit       Int                 @default(6)
+  cronExpression   String?
+  requireApproval  Boolean             @default(true)
+  lastSyncAt       DateTime?
+  updatedAt        DateTime            @updatedAt
+}
+
+model SocialMediaCache {
+  id           String         @id @default(cuid())
+  provider     SocialProvider
+  externalId   String
+  title        String?
+  caption      String?
+  mediaType    String         @default("IMAGE")
+  mediaUrl     String?
+  thumbnailUrl String?
+  permalink    String
+  publishedAt  DateTime
+  fetchedAt    DateTime       @default(now())
+
+  @@unique([provider, externalId])
+  @@index([provider, publishedAt])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action      String
+  entity      String
+  entityId    String?
+  payloadJson Json?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}

@@ -1,0 +1,36 @@
+export enum UserRole {
+  ADMIN = 'ADMIN',
+  CONTENT_MANAGER = 'CONTENT_MANAGER',
+}
+
+export enum EventStatus {
+  CONFIRMED = 'CONFIRMED',
+  CANCELLED = 'CANCELLED',
+}
+
+export enum CampaignStatus {
+  DRAFT = 'DRAFT',
+  PENDING_APPROVAL = 'PENDING_APPROVAL',
+  APPROVED = 'APPROVED',
+  PUBLISHED = 'PUBLISHED',
+  REJECTED = 'REJECTED',
+}
+
+export enum IntegrationProvider {
+  GOOGLE_CALENDAR = 'GOOGLE_CALENDAR',
+  YOUTUBE = 'YOUTUBE',
+  INSTAGRAM = 'INSTAGRAM',
+  AI_SCHEDULER = 'AI_SCHEDULER',
+}
+
+export enum AgentName {
+  WEEKLY_EVENTS = 'WEEKLY_EVENTS',
+  COPYWRITER = 'COPYWRITER',
+  VISUAL_DESIGNER = 'VISUAL_DESIGNER',
+  PUBLISHING = 'PUBLISHING',
+}
+
+export enum SocialProvider {
+  YOUTUBE = 'YOUTUBE',
+  INSTAGRAM = 'INSTAGRAM',
+}

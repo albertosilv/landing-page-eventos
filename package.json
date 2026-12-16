@@ -1,0 +1,35 @@
+{
+  "name": "landing-page-eventos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma Web de Divulgação Institucional e Eventos com Google Calendar, Agentes de IA gratuitos e Redes Sociais",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,magenta \"npm run dev -w @eventos/api\" \"npm run dev -w @eventos/web\"",
+    "dev:api": "npm run dev -w @eventos/api",
+    "dev:web": "npm run dev -w @eventos/web",
+    "build": "npm run build -w @eventos/shared && npm run build -w @eventos/api && npm run build -w @eventos/web",
+    "lint": "npm run lint -w @eventos/api && npm run lint -w @eventos/web",
+    "typecheck": "npm run typecheck -w @eventos/shared && npm run typecheck -w @eventos/api && npm run typecheck -w @eventos/web",
+    "test": "npm run test -w @eventos/api",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,json,md,yml}\"",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run prisma:migrate -w @eventos/api",
+    "db:generate": "npm run prisma:generate -w @eventos/api",
+    "db:seed": "npm run prisma:seed -w @eventos/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
