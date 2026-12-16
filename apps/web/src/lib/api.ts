@@ -64,21 +64,21 @@ export const API_URL =
 export const FALLBACK_LANDING_DATA: LandingData = {
   company: {
     id: 'fallback',
-    name: 'SuaEmpresa Eventos',
+    name: 'Lumina Eventos',
     logoUrl: null,
-    tagline: 'Conectando pessoas, ideias e experiências através de eventos memoráveis.',
+    tagline: 'Transformamos encontros em experiências memoráveis de alto impacto.',
     aboutText:
-      'Somos uma empresa especializada na concepção, planejamento e execução de eventos corporativos, congressos, feiras de negócios, festivais e experiências ao vivo. Combinamos produção técnica de excelência, curadoria criativa e tecnologia para transformar cada encontro em um marco inesquecível.',
+      'A Lumina Eventos é especializada na criação, produção técnica e operação de congressos, feiras de negócios, festivais e experiências corporativas. Unimos cenografia contemporânea, engenharia audiovisual de precisão e inteligência digital para entregar eventos impecáveis do início ao fim.',
     differentials: [
-      'Mais de 10 anos produzindo eventos de pequeno, médio e grande porte',
-      'Equipe multidisciplinar com coordenação técnica dedicada 24/7',
-      'Estrutura audiovisual de última geração e gestão integrada de inscrições',
-      'Comunicação digital automatizada com agenda em tempo real e campanhas inteligentes',
+      'Mais de 10 anos e 320+ eventos realizados com excelência operacional',
+      'Equipe multidisciplinar com coordenação técnica e direção de palco dedicada',
+      'Estrutura audiovisual 4K, iluminação cênica e credenciamento inteligente',
+      'Agenda integrada em tempo real e campanhas semanais automatizadas por IA',
     ],
-    phone: '(83) 99999-4321',
-    whatsapp: '5583999994321',
-    email: 'contato@suaempresa.com.br',
-    address: 'Av. dos Eventos, 123 — Campina Grande / PB',
+    phone: '(83) 99812-4321',
+    whatsapp: '5583998124321',
+    email: 'contato@luminaeventos.com.br',
+    address: 'Av. Floriano Peixoto, 1450 — Campina Grande / PB',
     socialLinks: {
       youtube: 'https://www.youtube.com',
       instagram: 'https://www.instagram.com',
@@ -86,10 +86,10 @@ export const FALLBACK_LANDING_DATA: LandingData = {
     },
     brandIdentity: {
       primaryColor: '#4f46e5',
-      secondaryColor: '#7c3aed',
-      toneOfVoice: 'Inspirador, moderno, profissional e acolhedor',
+      secondaryColor: '#9333ea',
+      toneOfVoice: 'Sofisticado, vibrante, acolhedor e inovador',
       visualGuidelines:
-        'Iluminação cinematográfica em tons de índigo e violeta sem textos incorporados.',
+        'Iluminação cinematográfica em tons de índigo, violeta e âmbar sem textos incorporados.',
     },
   },
   services: [

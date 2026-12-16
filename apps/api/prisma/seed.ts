@@ -32,36 +32,41 @@ async function main() {
   });
 
   const existingCompany = await prisma.companyProfile.findFirst();
+  const companyData = {
+    name: 'Lumina Eventos',
+    tagline: 'Transformamos encontros em experiências memoráveis de alto impacto.',
+    aboutText:
+      'A Lumina Eventos é especializada na criação, produção técnica e operação de congressos, feiras de negócios, festivais e experiências corporativas. Unimos cenografia contemporânea, engenharia audiovisual de precisão e inteligência digital para entregar eventos impecáveis do início ao fim.',
+    differentialsJson: [
+      'Mais de 10 anos e 320+ eventos realizados com excelência operacional',
+      'Equipe multidisciplinar com coordenação técnica e direção de palco dedicada',
+      'Estrutura audiovisual 4K, iluminação cênica e credenciamento inteligente',
+      'Agenda integrada em tempo real e campanhas semanais automatizadas por IA',
+    ],
+    phone: '(83) 99812-4321',
+    whatsapp: '5583998124321',
+    email: 'contato@luminaeventos.com.br',
+    address: 'Av. Floriano Peixoto, 1450 — Campina Grande / PB',
+    socialLinksJson: {
+      youtube: 'https://www.youtube.com',
+      instagram: 'https://www.instagram.com',
+      linkedin: 'https://www.linkedin.com',
+    },
+    brandIdentityJson: {
+      primaryColor: '#4f46e5',
+      secondaryColor: '#9333ea',
+      toneOfVoice: 'Sofisticado, vibrante, acolhedor e inovador',
+      visualGuidelines:
+        'Iluminação cinematográfica de palco em tons de azul índigo, violeta e âmbar dourado, público vibrante, estética editorial premium sem textos incorporados na arte.',
+    },
+  };
+
   if (!existingCompany) {
-    await prisma.companyProfile.create({
-      data: {
-        name: 'SuaEmpresa Eventos',
-        tagline: 'Conectando pessoas, ideias e experiências através de eventos memoráveis.',
-        aboutText:
-          'Somos uma empresa especializada na concepção, planejamento e execução de eventos corporativos, congressos, feiras de negócios, festivais e experiências ao vivo. Combinamos produção técnica de excelência, curadoria criativa e tecnologia para transformar cada encontro em um marco inesquecível.',
-        differentialsJson: [
-          'Mais de 10 anos produzindo eventos de pequeno, médio e grande porte',
-          'Equipe multidisciplinar com coordenação técnica dedicada 24/7',
-          'Estrutura audiovisual de última geração e gestão integrada de inscrições',
-          'Comunicação digital automatizada com agenda em tempo real e campanhas inteligentes',
-        ],
-        phone: '(83) 99999-4321',
-        whatsapp: '5583999994321',
-        email: 'contato@suaempresa.com.br',
-        address: 'Av. dos Eventos, 123 — Campina Grande / PB',
-        socialLinksJson: {
-          youtube: 'https://www.youtube.com',
-          instagram: 'https://www.instagram.com',
-          linkedin: 'https://www.linkedin.com',
-        },
-        brandIdentityJson: {
-          primaryColor: '#4f46e5',
-          secondaryColor: '#7c3aed',
-          toneOfVoice: 'Inspirador, moderno, profissional e acolhedor',
-          visualGuidelines:
-            'Iluminação cinematográfica de palco em tons de azul índigo, violeta e magenta, público vibrante, estética premium sem textos incorporados na arte.',
-        },
-      },
+    await prisma.companyProfile.create({ data: companyData });
+  } else if (existingCompany.name === 'SuaEmpresa Eventos') {
+    await prisma.companyProfile.update({
+      where: { id: existingCompany.id },
+      data: companyData,
     });
   }
 
