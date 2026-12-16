@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { ScheduleModule } from '@nestjs/schedule';
 import { PrismaModule } from './common/prisma/prisma.module';
+import { AuditModule } from './modules/audit/audit.module';
 import { HealthModule } from './modules/health/health.module';
 
 @Module({
@@ -12,6 +13,7 @@ import { HealthModule } from './modules/health/health.module';
     }),
     ScheduleModule.forRoot(),
     PrismaModule,
+    AuditModule,
     HealthModule,
   ],
 })
