@@ -58,6 +58,27 @@ export interface LandingData {
   activeHero: HeroCampaignData;
 }
 
+export interface EventItem {
+  id: string;
+  externalId: string;
+  title: string;
+  description: string | null;
+  category: string | null;
+  startAt: string;
+  endAt: string;
+  location: string | null;
+  imageUrl: string | null;
+  externalLink: string | null;
+  status: 'CONFIRMED' | 'CANCELLED';
+}
+
+export interface EventsListResponse {
+  events: EventItem[];
+  categories: string[];
+  publicCalendarUrl: string | null;
+  lastSyncAt: string | null;
+}
+
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ?? 'http://localhost:3001/api';
 
@@ -211,5 +232,21 @@ export async function fetchLandingData(): Promise<LandingData> {
   } catch {
     // RNF03: Disponibilidade — falha na API não impede carregamento da landing page
     return FALLBACK_LANDING_DATA;
+  }
+}
+
+export async function fetchUpcomingEvents(): Promise<EventsListResponse> {
+  try {
+    const response = await fetch(`${API_URL}/events`, {
+      next: { revalidate: 30 },
+    });
+
+    if (!response.ok) {
+      return { events: [], categories: [], publicCalendarUrl: null, lastSyncAt: null };
+    }
+
+    return (await response.json()) as EventsListResponse;
+  } catch {
+    return { events: [], categories: [], publicCalendarUrl: null, lastSyncAt: null };
   }
 }

@@ -1,15 +1,15 @@
 import { AboutSection } from '@/components/landing/AboutSection';
 import { ContactSection } from '@/components/landing/ContactSection';
-import { EventsPreviewSection } from '@/components/landing/EventsPreviewSection';
+import { EventsSection } from '@/components/landing/EventsSection';
 import { Footer } from '@/components/landing/Footer';
 import { GallerySection } from '@/components/landing/GallerySection';
 import { Header } from '@/components/landing/Header';
 import { HeroSection } from '@/components/landing/HeroSection';
 import { ServicesSection } from '@/components/landing/ServicesSection';
-import { fetchLandingData } from '@/lib/api';
+import { fetchLandingData, fetchUpcomingEvents } from '@/lib/api';
 
 export default async function HomePage() {
-  const data = await fetchLandingData();
+  const [data, eventsData] = await Promise.all([fetchLandingData(), fetchUpcomingEvents()]);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
@@ -18,7 +18,11 @@ export default async function HomePage() {
         <HeroSection hero={data.activeHero} />
         <AboutSection company={data.company} />
         <ServicesSection services={data.services} />
-        <EventsPreviewSection />
+        <EventsSection
+          initialEvents={eventsData.events}
+          categories={eventsData.categories}
+          publicCalendarUrl={eventsData.publicCalendarUrl}
+        />
         <GallerySection items={data.gallery} />
         <ContactSection company={data.company} />
       </main>
