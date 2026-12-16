@@ -4,7 +4,14 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'SuaEmpresa Eventos — Plataforma Inteligente de Eventos',
   description:
-    'Landing page dinâmica com agenda integrada ao Google Calendar, campanhas semanais geradas por agentes de IA gratuitos e redes sociais.',
+    'Organização de congressos, feiras, shows, eventos corporativos e festivais com agenda dinâmica e campanhas inteligentes.',
+  openGraph: {
+    title: 'SuaEmpresa Eventos — Plataforma Inteligente de Eventos',
+    description:
+      'Conectando pessoas, ideias e experiências através de eventos inesquecíveis.',
+    type: 'website',
+    locale: 'pt_BR',
+  },
 };
 
 export default function RootLayout({

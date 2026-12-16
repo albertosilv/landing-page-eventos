@@ -1,79 +1,28 @@
-import Link from 'next/link';
-import { Calendar, Sparkles, Youtube, Instagram, ShieldCheck } from 'lucide-react';
+import { AboutSection } from '@/components/landing/AboutSection';
+import { ContactSection } from '@/components/landing/ContactSection';
+import { EventsPreviewSection } from '@/components/landing/EventsPreviewSection';
+import { Footer } from '@/components/landing/Footer';
+import { GallerySection } from '@/components/landing/GallerySection';
+import { Header } from '@/components/landing/Header';
+import { HeroSection } from '@/components/landing/HeroSection';
+import { ServicesSection } from '@/components/landing/ServicesSection';
+import { fetchLandingData } from '@/lib/api';
 
-export default function HomePage() {
+export default async function HomePage() {
+  const data = await fetchLandingData();
+
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-50 flex flex-col items-center justify-center px-6 py-16">
-      <div className="max-w-3xl w-full text-center space-y-6">
-        <span className="inline-flex items-center gap-2 rounded-full bg-indigo-500/15 border border-indigo-400/30 px-4 py-1.5 text-sm font-medium text-indigo-300">
-          <Sparkles className="w-4 h-4" />
-          Etapa 0 concluída — Fundação do Monorepo
-        </span>
-
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-          Landing Page Inteligente para Empresa de Eventos
-        </h1>
-
-        <p className="text-slate-300 text-lg leading-relaxed">
-          Base full-stack configurada com Next.js, NestJS, Prisma/PostgreSQL e arquitetura preparada
-          para Google Calendar, Agentes de IA 100% gratuitos, YouTube e Instagram.
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 text-left">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex items-start gap-3">
-            <Calendar className="w-5 h-5 text-indigo-400 mt-0.5 shrink-0" />
-            <div>
-              <h2 className="font-semibold text-sm">Agenda Dinâmica</h2>
-              <p className="text-xs text-slate-400">
-                Sincronização via Google Calendar API com cards e filtros.
-              </p>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex items-start gap-3">
-            <Sparkles className="w-5 h-5 text-violet-400 mt-0.5 shrink-0" />
-            <div>
-              <h2 className="font-semibold text-sm">Agentes de IA Gratuitos</h2>
-              <p className="text-xs text-slate-400">
-                Pipeline semanal para gerar textos e arte de fundo da Hero Section.
-              </p>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex items-start gap-3">
-            <Youtube className="w-5 h-5 text-rose-400 mt-0.5 shrink-0" />
-            <div>
-              <h2 className="font-semibold text-sm">YouTube & Instagram</h2>
-              <p className="text-xs text-slate-400">
-                Feeds sociais em cache com resiliência a falhas externas.
-              </p>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-emerald-400 mt-0.5 shrink-0" />
-            <div>
-              <h2 className="font-semibold text-sm">Painel Administrativo</h2>
-              <p className="text-xs text-slate-400">
-                RBAC, aprovação de campanhas, auditoria e monitoramento.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/admin"
-            className="rounded-lg bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-sm font-medium transition-colors"
-          >
-            Acessar Painel Admin (Etapa 1)
-          </Link>
-          <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-            <Instagram className="w-4 h-4" />
-            Pronto para iniciar a Etapa 1
-          </span>
-        </div>
-      </div>
-    </main>
+    <div className="min-h-screen flex flex-col bg-white text-slate-900">
+      <Header company={data.company} />
+      <main className="flex-1">
+        <HeroSection hero={data.activeHero} />
+        <AboutSection company={data.company} />
+        <ServicesSection services={data.services} />
+        <EventsPreviewSection />
+        <GallerySection items={data.gallery} />
+        <ContactSection company={data.company} />
+      </main>
+      <Footer company={data.company} />
+    </div>
   );
 }
