@@ -32,7 +32,9 @@ export function ContactSection({ company }: ContactSectionProps) {
       });
 
       if (!response.ok) {
-        const body = (await response.json().catch(() => null)) as { message?: string | string[] } | null;
+        const body = (await response.json().catch(() => null)) as {
+          message?: string | string[];
+        } | null;
         const msg = Array.isArray(body?.message) ? body.message.join(', ') : body?.message;
         throw new Error(msg ?? 'Não foi possível enviar sua solicitação. Tente novamente.');
       }
@@ -43,7 +45,7 @@ export function ContactSection({ company }: ContactSectionProps) {
       setMessage('');
       setFeedback({
         type: 'success',
-        text: 'Solicitação enviada com sucesso! Nossa equipe comercial entrará em contato em breve.',
+        text: 'Solicitação recebida! Nossa equipe comercial retornará em breve.',
       });
     } catch (error) {
       setFeedback({
@@ -60,159 +62,185 @@ export function ContactSection({ company }: ContactSectionProps) {
   )}`;
 
   return (
-    <section id="contato" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
-        <div className="space-y-6">
-          <div className="space-y-2">
-            <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
-              Contato & Orçamento
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-              Vamos tirar o seu próximo evento do papel?
-            </h2>
-            <p className="text-slate-600">
-              Envie os detalhes do seu evento ou fale diretamente conosco pelo WhatsApp.
-            </p>
-          </div>
-
-          <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-3 text-slate-700">
-              <Phone className="w-5 h-5 text-indigo-600 shrink-0" />
-              <span>{company.phone}</span>
-            </div>
-            <div className="flex items-center gap-3 text-slate-700">
-              <Mail className="w-5 h-5 text-indigo-600 shrink-0" />
-              <span>{company.email}</span>
-            </div>
-            <div className="flex items-center gap-3 text-slate-700">
-              <MapPin className="w-5 h-5 text-indigo-600 shrink-0" />
-              <span>{company.address}</span>
-            </div>
-          </div>
-
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-3 shadow-sm transition-colors"
-          >
-            <MessageCircle className="w-4 h-4" />
-            Chamar no WhatsApp
-          </a>
-        </div>
-
-        <form
-          onSubmit={handleSubmit}
-          className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8 space-y-4 shadow-sm"
-        >
-          <h3 className="text-xl font-bold text-slate-900">Solicitar Orçamento</h3>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label htmlFor="lead-name" className="block text-xs font-semibold text-slate-700 mb-1">
-                Nome completo *
-              </label>
-              <input
-                id="lead-name"
-                type="text"
-                required
-                minLength={2}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Seu nome"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-              />
+    <section id="contato" className="py-24 bg-slate-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl overflow-hidden shadow-xl border border-slate-200/80 grid grid-cols-1 lg:grid-cols-12 bg-white">
+          <div className="lg:col-span-5 bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950 text-white p-8 sm:p-10 flex flex-col justify-between gap-10">
+            <div className="space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-widest text-indigo-300">
+                Contato & Orçamento
+              </p>
+              <h2 className="text-3xl font-extrabold tracking-tight leading-tight">
+                Vamos tirar o seu próximo evento do papel?
+              </h2>
+              <p className="text-sm text-indigo-100/80 leading-relaxed">
+                Conte os detalhes do seu projeto ou fale direto com nosso time pelo WhatsApp para um
+                atendimento consultivo.
+              </p>
             </div>
 
-            <div>
-              <label htmlFor="lead-email" className="block text-xs font-semibold text-slate-700 mb-1">
-                E-mail *
-              </label>
-              <input
-                id="lead-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="voce@empresa.com"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label htmlFor="lead-phone" className="block text-xs font-semibold text-slate-700 mb-1">
-                Telefone / WhatsApp
-              </label>
-              <input
-                id="lead-phone"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="(83) 99999-0000"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-              />
+            <div className="space-y-4 text-sm">
+              <div className="flex items-center gap-3.5 text-slate-200">
+                <span className="p-2.5 rounded-xl bg-white/10">
+                  <Phone className="w-4 h-4 text-indigo-300" />
+                </span>
+                <span>{company.phone}</span>
+              </div>
+              <div className="flex items-center gap-3.5 text-slate-200">
+                <span className="p-2.5 rounded-xl bg-white/10">
+                  <Mail className="w-4 h-4 text-indigo-300" />
+                </span>
+                <span>{company.email}</span>
+              </div>
+              <div className="flex items-center gap-3.5 text-slate-200">
+                <span className="p-2.5 rounded-xl bg-white/10">
+                  <MapPin className="w-4 h-4 text-indigo-300" />
+                </span>
+                <span>{company.address}</span>
+              </div>
             </div>
 
-            <div>
-              <label htmlFor="lead-type" className="block text-xs font-semibold text-slate-700 mb-1">
-                Tipo de evento
-              </label>
-              <select
-                id="lead-type"
-                value={eventType}
-                onChange={(e) => setEventType(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-              >
-                <option value="Congresso">Congresso</option>
-                <option value="Feira de Negócios">Feira de Negócios</option>
-                <option value="Show / Festival">Show / Festival</option>
-                <option value="Evento Corporativo">Evento Corporativo</option>
-                <option value="Outro">Outro</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="lead-message" className="block text-xs font-semibold text-slate-700 mb-1">
-              Detalhes do evento *
-            </label>
-            <textarea
-              id="lead-message"
-              required
-              minLength={10}
-              rows={4}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Conte sobre a data prevista, público estimado e estrutura desejada..."
-              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-            />
-          </div>
-
-          {feedback && (
-            <div
-              role="status"
-              className={`rounded-lg px-4 py-3 text-sm flex items-center gap-2 ${
-                feedback.type === 'success'
-                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                  : 'bg-rose-50 text-rose-800 border border-rose-200'
-              }`}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-5 py-3.5 shadow-lg transition-colors w-full sm:w-fit"
             >
-              {feedback.type === 'success' && <CheckCircle2 className="w-4 h-4 shrink-0" />}
-              <span>{feedback.text}</span>
-            </div>
-          )}
+              <MessageCircle className="w-4 h-4" />
+              Atendimento via WhatsApp
+            </a>
+          </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-semibold text-sm px-5 py-3 transition-colors"
-          >
-            <Send className="w-4 h-4" />
-            {submitting ? 'Enviando...' : 'Enviar Solicitação de Orçamento'}
-          </button>
-        </form>
+          <form onSubmit={handleSubmit} className="lg:col-span-7 p-8 sm:p-10 space-y-5">
+            <div>
+              <h3 className="text-2xl font-bold text-slate-900">Solicitar Proposta</h3>
+              <p className="text-sm text-slate-500 mt-1">
+                Preencha o formulário abaixo e responderemos em até 24 horas úteis.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="lead-name"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  Nome completo *
+                </label>
+                <input
+                  id="lead-name"
+                  type="text"
+                  required
+                  minLength={2}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Seu nome"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="lead-email"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  E-mail *
+                </label>
+                <input
+                  id="lead-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="voce@empresa.com"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="lead-phone"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  Telefone / WhatsApp
+                </label>
+                <input
+                  id="lead-phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="(83) 99999-0000"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="lead-type"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  Tipo de evento
+                </label>
+                <select
+                  id="lead-type"
+                  value={eventType}
+                  onChange={(e) => setEventType(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all"
+                >
+                  <option value="Congresso">Congresso</option>
+                  <option value="Feira de Negócios">Feira de Negócios</option>
+                  <option value="Show / Festival">Show / Festival</option>
+                  <option value="Evento Corporativo">Evento Corporativo</option>
+                  <option value="Outro">Outro</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="lead-message"
+                className="block text-xs font-semibold text-slate-700 mb-1.5"
+              >
+                Detalhes do evento *
+              </label>
+              <textarea
+                id="lead-message"
+                required
+                minLength={10}
+                rows={4}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Conte sobre a data prevista, público estimado e estrutura desejada..."
+                className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all"
+              />
+            </div>
+
+            {feedback && (
+              <div
+                role="status"
+                className={`rounded-xl px-4 py-3 text-sm flex items-center gap-2 ${
+                  feedback.type === 'success'
+                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                    : 'bg-rose-50 text-rose-800 border border-rose-200'
+                }`}
+              >
+                {feedback.type === 'success' && <CheckCircle2 className="w-4 h-4 shrink-0" />}
+                <span>{feedback.text}</span>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 disabled:opacity-60 text-white font-semibold text-sm px-6 py-3.5 shadow-md shadow-indigo-600/20 transition-all"
+            >
+              <Send className="w-4 h-4" />
+              {submitting ? 'Enviando...' : 'Enviar Solicitação de Orçamento'}
+            </button>
+          </form>
+        </div>
       </div>
     </section>
   );
