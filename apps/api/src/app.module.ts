@@ -4,6 +4,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { PrismaModule } from './common/prisma/prisma.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { EventsModule } from './modules/events/events.module';
 import { HealthModule } from './modules/health/health.module';
 import { InstitutionalModule } from './modules/institutional/institutional.module';
 
@@ -18,6 +19,7 @@ import { InstitutionalModule } from './modules/institutional/institutional.modul
     AuditModule,
     AuthModule,
     InstitutionalModule,
+    EventsModule,
     HealthModule,
   ],
 })
