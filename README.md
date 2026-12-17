@@ -62,5 +62,5 @@ Documentação Swagger da API disponível em `http://localhost:3001/api/docs`.
 - [x] **Etapa 0** — Fundação, Monorepo, Docker, Schema Prisma, CI e Repositório GitHub
 - [x] **Etapa 1** — Landing Page institucional responsiva, Auth/RBAC, CRUD institucional e Painel Admin básico
 - [x] **Etapa 2** — Integração Google Calendar, sincronização, cards, filtros e detalhamento
-- [ ] **Etapa 3** — Pipeline de Agentes de IA gratuitos, campanha semanal, aprovação e Hero dinâmica
+- [x] **Etapa 3** — Pipeline de Agentes de IA gratuitos, campanha semanal, aprovação e Hero dinâmica
 - [ ] **Etapa 4** — Integrações YouTube & Instagram com cache/resiliência e cenário de demonstração
