@@ -8,6 +8,7 @@ import { CampaignsModule } from './modules/campaigns/campaigns.module';
 import { EventsModule } from './modules/events/events.module';
 import { HealthModule } from './modules/health/health.module';
 import { InstitutionalModule } from './modules/institutional/institutional.module';
+import { SocialModule } from './modules/social/social.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { InstitutionalModule } from './modules/institutional/institutional.modul
     InstitutionalModule,
     EventsModule,
     CampaignsModule,
+    SocialModule,
     HealthModule,
   ],
 })
