@@ -30,12 +30,35 @@ export class EventsService {
   ) {}
 
   async listPublicEvents(query: ListEventsQueryDto) {
-    const events = await this.repository.findPublicEvents({
+    let events = await this.repository.findPublicEvents({
       category: query.category,
       period: query.period ?? 'all',
       search: query.search,
       includePast: query.includePast === 'true',
     });
+
+    const hasFilters = Boolean(
+      query.category || query.search || (query.period && query.period !== 'all'),
+    );
+
+    if (events.length === 0 && !hasFilters) {
+      const allStored = await this.repository.findAllAdminEvents();
+      if (allStored.length === 0) {
+        try {
+          await this.syncEvents();
+          events = await this.repository.findPublicEvents({
+            period: 'all',
+            includePast: query.includePast === 'true',
+          });
+        } catch (error) {
+          this.logger.warn(
+            `Agenda indisponível na carga inicial: ${
+              error instanceof Error ? error.message : String(error)
+            }`,
+          );
+        }
+      }
+    }
 
     const configRecord = await this.repository.getCalendarIntegrationConfig();
     const config = (configRecord?.configJson ?? {}) as StoredCalendarConfig;

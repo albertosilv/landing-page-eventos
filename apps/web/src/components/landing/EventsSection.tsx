@@ -105,7 +105,7 @@ export function EventsSection({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
-              Agenda Dinâmica • Google Calendar
+              Programação Oficial
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               Próximos Eventos
@@ -170,18 +170,26 @@ export function EventsSection({
         </div>
 
         {filteredEvents.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center space-y-3">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-12 text-center space-y-4">
             <Calendar className="w-8 h-8 text-indigo-500 mx-auto" />
             <h3 className="text-lg font-bold text-slate-900">
               {initialEvents.length === 0
-                ? 'Nenhum evento sincronizado ainda'
+                ? 'Novas datas em breve'
                 : 'Nenhum evento encontrado para os filtros aplicados'}
             </h3>
             <p className="text-sm text-slate-600 max-w-md mx-auto">
               {initialEvents.length === 0
-                ? 'Acesse o Painel Administrativo → Agenda Google Calendar e clique em "Sincronizar Agora" para importar os eventos.'
-                : 'Tente limpar a busca ou selecionar outra categoria/período.'}
+                ? 'Estamos preparando nossa próxima temporada de eventos. Quer produzir um congresso, feira ou festival conosco?'
+                : 'Tente limpar a busca ou selecionar outra categoria ou período.'}
             </p>
+            {initialEvents.length === 0 && (
+              <a
+                href="#contato"
+                className="inline-flex items-center rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+              >
+                Falar com nossa equipe
+              </a>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
