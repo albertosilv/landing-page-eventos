@@ -17,10 +17,12 @@ import {
   ShieldCheck,
   Sparkles,
   Trash2,
+  Users,
 } from 'lucide-react';
 import { CalendarAdminTab } from './CalendarAdminTab';
 import { CampaignsAdminTab } from './CampaignsAdminTab';
 import { SocialAdminTab } from './SocialAdminTab';
+import { UsersAdminTab } from './UsersAdminTab';
 import type { CompanyData, GalleryData, LandingData, ServiceData } from '@/lib/api';
 import {
   adminFetch,
@@ -39,6 +41,7 @@ type Tab =
   | 'services'
   | 'gallery'
   | 'leads'
+  | 'users'
   | 'audit';
 
 interface LeadItem {
@@ -216,6 +219,16 @@ export function AdminDashboard() {
     }
   }
 
+  async function handleDeleteLead(id: string) {
+    try {
+      await adminFetch(`/institutional/leads/${id}`, { method: 'DELETE' });
+      setLeads((prev) => prev.filter((l) => l.id !== id));
+      setNotice('Dados pessoais do orçamento removidos (LGPD).');
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Erro ao remover orçamento.');
+    }
+  }
+
   if (!user || loading) {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-300 flex items-center justify-center">
@@ -233,6 +246,7 @@ export function AdminDashboard() {
     { id: 'services', label: 'Serviços', icon: Briefcase },
     { id: 'gallery', label: 'Galeria', icon: ImageIcon },
     { id: 'leads', label: 'Orçamentos', icon: ClipboardList },
+    { id: 'users', label: 'Usuários', icon: Users, adminOnly: true },
     { id: 'audit', label: 'Auditoria', icon: ShieldCheck, adminOnly: true },
   ];
 
@@ -332,6 +346,9 @@ export function AdminDashboard() {
         {tab === 'calendar' && <CalendarAdminTab user={user} onNotice={setNotice} />}
         {tab === 'campaigns' && <CampaignsAdminTab user={user} onNotice={setNotice} />}
         {tab === 'social' && <SocialAdminTab user={user} onNotice={setNotice} />}
+        {tab === 'users' && user.role === 'ADMIN' && (
+          <UsersAdminTab currentUser={user} onNotice={setNotice} />
+        )}
 
         {tab === 'company' && company && (
           <form onSubmit={handleSaveCompany} className="space-y-5">
@@ -397,6 +414,82 @@ export function AdminDashboard() {
                 onChange={(e) => setCompany({ ...company, aboutText: e.target.value })}
                 className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
               />
+            </div>
+
+            <div>
+              <label className="block text-xs text-slate-400 mb-1">
+                URL do Logotipo da Empresa (RF01 / RF47)
+              </label>
+              <input
+                value={company.logoUrl ?? ''}
+                onChange={(e) => setCompany({ ...company, logoUrl: e.target.value || null })}
+                placeholder="https://... (deixe vazio para usar ícone padrão)"
+                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs text-slate-400 mb-1">
+                Diferenciais Competitivos — 1 por linha (RF03 / RF43)
+              </label>
+              <textarea
+                rows={4}
+                value={company.differentials.join('\n')}
+                onChange={(e) =>
+                  setCompany({
+                    ...company,
+                    differentials: e.target.value
+                      .split('\n')
+                      .map((line) => line.trim())
+                      .filter(Boolean),
+                  })
+                }
+                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-xs text-slate-400 mb-1">Cor Primária (RF47)</label>
+                <input
+                  type="color"
+                  value={company.brandIdentity?.primaryColor ?? '#4f46e5'}
+                  onChange={(e) =>
+                    setCompany({
+                      ...company,
+                      brandIdentity: { ...company.brandIdentity, primaryColor: e.target.value },
+                    })
+                  }
+                  className="w-full h-10 rounded-lg border border-slate-700 bg-slate-900 px-1 py-1"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-slate-400 mb-1">Cor Secundária (RF47)</label>
+                <input
+                  type="color"
+                  value={company.brandIdentity?.secondaryColor ?? '#9333ea'}
+                  onChange={(e) =>
+                    setCompany({
+                      ...company,
+                      brandIdentity: { ...company.brandIdentity, secondaryColor: e.target.value },
+                    })
+                  }
+                  className="w-full h-10 rounded-lg border border-slate-700 bg-slate-900 px-1 py-1"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-slate-400 mb-1">Tom de Voz da Marca</label>
+                <input
+                  value={company.brandIdentity?.toneOfVoice ?? ''}
+                  onChange={(e) =>
+                    setCompany({
+                      ...company,
+                      brandIdentity: { ...company.brandIdentity, toneOfVoice: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
+                />
+              </div>
             </div>
 
             <div>
@@ -573,16 +666,29 @@ export function AdminDashboard() {
                         {lead.eventType ?? 'Evento'} • {lead.phone ?? 'Sem telefone'}
                       </p>
                     </div>
-                    <select
-                      value={lead.status}
-                      onChange={(e) => handleLeadStatus(lead.id, e.target.value)}
-                      className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs"
-                    >
-                      <option value="NEW">Novo</option>
-                      <option value="IN_PROGRESS">Em atendimento</option>
-                      <option value="COMPLETED">Concluído</option>
-                      <option value="ARCHIVED">Arquivado</option>
-                    </select>
+                    <div className="flex items-center gap-2">
+                      <select
+                        value={lead.status}
+                        onChange={(e) => handleLeadStatus(lead.id, e.target.value)}
+                        className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs"
+                      >
+                        <option value="NEW">Novo</option>
+                        <option value="IN_PROGRESS">Em atendimento</option>
+                        <option value="COMPLETED">Concluído</option>
+                        <option value="ARCHIVED">Arquivado</option>
+                      </select>
+                      {user.role === 'ADMIN' && (
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteLead(lead.id)}
+                          title="Excluir dados pessoais (LGPD)"
+                          aria-label={`Excluir orçamento de ${lead.name}`}
+                          className="p-1.5 rounded-lg text-rose-400 hover:bg-rose-950"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      )}
+                    </div>
                   </div>
                   <p className="text-sm text-slate-300">{lead.message}</p>
                 </div>
