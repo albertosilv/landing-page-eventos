@@ -6,10 +6,21 @@ import { GallerySection } from '@/components/landing/GallerySection';
 import { Header } from '@/components/landing/Header';
 import { HeroSection } from '@/components/landing/HeroSection';
 import { ServicesSection } from '@/components/landing/ServicesSection';
-import { fetchLandingData, fetchUpcomingEvents } from '@/lib/api';
+import { SocialMediaSection } from '@/components/landing/SocialMediaSection';
+import {
+  fetchInstagramFeed,
+  fetchLandingData,
+  fetchUpcomingEvents,
+  fetchYouTubeFeed,
+} from '@/lib/api';
 
 export default async function HomePage() {
-  const [data, eventsData] = await Promise.all([fetchLandingData(), fetchUpcomingEvents()]);
+  const [data, eventsData, youtubeFeed, instagramFeed] = await Promise.all([
+    fetchLandingData(),
+    fetchUpcomingEvents(),
+    fetchYouTubeFeed(),
+    fetchInstagramFeed(),
+  ]);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
@@ -24,6 +35,7 @@ export default async function HomePage() {
           publicCalendarUrl={eventsData.publicCalendarUrl}
         />
         <GallerySection items={data.gallery} />
+        <SocialMediaSection youtube={youtubeFeed} instagram={instagramFeed} />
         <ContactSection company={data.company} />
       </main>
       <Footer company={data.company} />

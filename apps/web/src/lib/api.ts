@@ -79,6 +79,31 @@ export interface EventsListResponse {
   lastSyncAt: string | null;
 }
 
+export interface SocialItem {
+  id: string;
+  provider: 'YOUTUBE' | 'INSTAGRAM';
+  externalId: string;
+  title: string | null;
+  caption: string | null;
+  mediaType: string;
+  mediaUrl: string | null;
+  thumbnailUrl: string | null;
+  permalink: string;
+  publishedAt: string;
+}
+
+export interface YouTubeFeedResponse {
+  items: SocialItem[];
+  channelUrl: string;
+  lastSyncAt: string | null;
+}
+
+export interface InstagramFeedResponse {
+  items: SocialItem[];
+  profileUrl: string;
+  lastSyncAt: string | null;
+}
+
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ?? 'http://localhost:3001/api';
 
@@ -248,5 +273,33 @@ export async function fetchUpcomingEvents(): Promise<EventsListResponse> {
     return (await response.json()) as EventsListResponse;
   } catch {
     return { events: [], categories: [], publicCalendarUrl: null, lastSyncAt: null };
+  }
+}
+
+export async function fetchYouTubeFeed(): Promise<YouTubeFeedResponse> {
+  try {
+    const response = await fetch(`${API_URL}/social/youtube`, {
+      next: { revalidate: 60 },
+    });
+    if (!response.ok) {
+      return { items: [], channelUrl: 'https://www.youtube.com', lastSyncAt: null };
+    }
+    return (await response.json()) as YouTubeFeedResponse;
+  } catch {
+    return { items: [], channelUrl: 'https://www.youtube.com', lastSyncAt: null };
+  }
+}
+
+export async function fetchInstagramFeed(): Promise<InstagramFeedResponse> {
+  try {
+    const response = await fetch(`${API_URL}/social/instagram`, {
+      next: { revalidate: 60 },
+    });
+    if (!response.ok) {
+      return { items: [], profileUrl: 'https://www.instagram.com', lastSyncAt: null };
+    }
+    return (await response.json()) as InstagramFeedResponse;
+  } catch {
+    return { items: [], profileUrl: 'https://www.instagram.com', lastSyncAt: null };
   }
 }
