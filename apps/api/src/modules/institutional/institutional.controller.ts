@@ -153,4 +153,13 @@ export class InstitutionalController {
   ) {
     return this.service.updateLeadStatus(id, dto.status, user.id);
   }
+
+  @Delete('leads/:id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Remove dados pessoais de um orçamento (LGPD — somente ADMIN)' })
+  deleteLead(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
+    return this.service.deleteLead(id, user.id);
+  }
 }

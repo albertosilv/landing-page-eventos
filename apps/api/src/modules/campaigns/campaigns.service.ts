@@ -1,14 +1,17 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
-import { Cron } from '@nestjs/schedule';
+import { BadRequestException, Injectable, Logger, NotFoundException, OnModuleInit } from '@nestjs/common';
+import { SchedulerRegistry } from '@nestjs/schedule';
 import { CampaignStatus, IntegrationProvider, Prisma } from '@prisma/client';
+import { CronJob } from 'cron';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
 import { PublishingAgent } from './agents/publishing.agent';
 import { CampaignOrchestrator } from './campaign.orchestrator';
 import { UpdateHeroCampaignDto, UpdateSchedulerConfigDto } from './dto/campaigns.dto';
 
+const WEEKLY_CRON_JOB_NAME = 'weekly-ai-campaign-job';
+
 @Injectable()
-export class CampaignsService {
+export class CampaignsService implements OnModuleInit {
   private readonly logger = new Logger(CampaignsService.name);
 
   constructor(
@@ -16,10 +19,46 @@ export class CampaignsService {
     private readonly orchestrator: CampaignOrchestrator,
     private readonly publishingAgent: PublishingAgent,
     private readonly auditService: AuditService,
+    private readonly schedulerRegistry: SchedulerRegistry,
   ) {}
 
-  // RF08 / CA05: Processo semanal automático toda segunda-feira às 07:00
-  @Cron('0 7 * * 1')
+  async onModuleInit() {
+    try {
+      const cfg = await this.getSchedulerConfig();
+      this.registerDynamicCronJob(cfg.cronExpression, cfg.enabled);
+    } catch (error) {
+      this.logger.warn(
+        `Não foi possível carregar cron salvo na inicialização; usando padrão (0 7 * * 1): ${String(error)}`,
+      );
+      this.registerDynamicCronJob('0 7 * * 1', true);
+    }
+  }
+
+  private registerDynamicCronJob(expression: string, enabled: boolean) {
+    if (this.schedulerRegistry.doesExist('cron', WEEKLY_CRON_JOB_NAME)) {
+      this.schedulerRegistry.deleteCronJob(WEEKLY_CRON_JOB_NAME);
+    }
+
+    if (!enabled) {
+      this.logger.log('Agendamento semanal automático de campanhas está desabilitado.');
+      return;
+    }
+
+    try {
+      const job = new CronJob(expression, () => {
+        void this.runWeeklyScheduledCampaign();
+      });
+      this.schedulerRegistry.addCronJob(WEEKLY_CRON_JOB_NAME, job);
+      job.start();
+      this.logger.log(`Agendamento semanal de campanhas registrado com cron: "${expression}"`);
+    } catch {
+      throw new BadRequestException(
+        `Expressão cron inválida: "${expression}". Exemplo válido: "0 7 * * 1" (toda segunda-feira às 07:00).`,
+      );
+    }
+  }
+
+  // RF08 / RF50 / CA05: Executado conforme expressão cron dinâmica (padrão: segunda-feira 07:00)
   async runWeeklyScheduledCampaign() {
     const config = await this.prisma.integrationConfig.findUnique({
       where: { provider: IntegrationProvider.AI_SCHEDULER },
@@ -172,18 +211,22 @@ export class CampaignsService {
       imageProvider: dto.imageProvider ?? current.imageProvider,
     };
 
+    const nextCron = dto.cronExpression ?? current.cronExpression;
+    const nextEnabled = dto.enabled ?? current.enabled;
+    this.registerDynamicCronJob(nextCron, nextEnabled);
+
     await this.prisma.integrationConfig.upsert({
       where: { provider: IntegrationProvider.AI_SCHEDULER },
       create: {
         provider: IntegrationProvider.AI_SCHEDULER,
-        enabled: dto.enabled ?? current.enabled,
-        cronExpression: dto.cronExpression ?? current.cronExpression,
+        enabled: nextEnabled,
+        cronExpression: nextCron,
         requireApproval: dto.requireApproval ?? current.requireApproval,
         configJson: nextJson as Prisma.InputJsonValue,
       },
       update: {
-        enabled: dto.enabled ?? current.enabled,
-        cronExpression: dto.cronExpression ?? current.cronExpression,
+        enabled: nextEnabled,
+        cronExpression: nextCron,
         requireApproval: dto.requireApproval ?? current.requireApproval,
         configJson: nextJson as Prisma.InputJsonValue,
       },

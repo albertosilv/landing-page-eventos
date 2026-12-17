@@ -9,6 +9,7 @@ import { EventsModule } from './modules/events/events.module';
 import { HealthModule } from './modules/health/health.module';
 import { InstitutionalModule } from './modules/institutional/institutional.module';
 import { SocialModule } from './modules/social/social.module';
+import { UsersModule } from './modules/users/users.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { SocialModule } from './modules/social/social.module';
     PrismaModule,
     AuditModule,
     AuthModule,
+    UsersModule,
     InstitutionalModule,
     EventsModule,
     CampaignsModule,

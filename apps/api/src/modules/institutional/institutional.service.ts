@@ -186,4 +186,21 @@ export class InstitutionalService {
     });
     return updated;
   }
+
+  async deleteLead(id: string, userId: string) {
+    const existing = await this.repository.findLeadById(id);
+    if (!existing) {
+      throw new NotFoundException('Solicitação de orçamento não encontrada.');
+    }
+
+    await this.repository.deleteLead(id);
+    await this.auditService.log({
+      userId,
+      action: 'DELETE_LEAD_LGPD',
+      entity: 'LeadRequest',
+      entityId: id,
+      payload: { reason: 'LGPD_ERASURE' },
+    });
+    return { deleted: true };
+  }
 }

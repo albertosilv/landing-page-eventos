@@ -147,4 +147,8 @@ export class InstitutionalRepository {
       data: { status },
     });
   }
+
+  deleteLead(id: string) {
+    return this.prisma.leadRequest.delete({ where: { id } });
+  }
 }
