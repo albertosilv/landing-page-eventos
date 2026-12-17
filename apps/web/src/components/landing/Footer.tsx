@@ -12,9 +12,17 @@ export function Footer({ company }: FooterProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="space-y-4">
           <div className="flex items-center gap-2.5 text-white">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-600 to-fuchsia-500 flex items-center justify-center shadow-md">
-              <Sparkles className="w-4 h-4" />
-            </div>
+            {company.logoUrl ? (
+              <img
+                src={company.logoUrl}
+                alt={`Logotipo ${company.name}`}
+                className="w-9 h-9 rounded-xl object-cover border border-white/15"
+              />
+            ) : (
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-600 to-fuchsia-500 flex items-center justify-center shadow-md">
+                <Sparkles className="w-4 h-4" />
+              </div>
+            )}
             <span className="font-bold text-lg tracking-tight">{company.name}</span>
           </div>
           <p className="text-sm text-slate-400 leading-relaxed">{company.tagline}</p>

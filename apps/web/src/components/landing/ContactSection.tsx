@@ -14,6 +14,7 @@ export function ContactSection({ company }: ContactSectionProps) {
   const [phone, setPhone] = useState('');
   const [eventType, setEventType] = useState('Congresso');
   const [message, setMessage] = useState('');
+  const [lgpdConsent, setLgpdConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(
     null,
@@ -43,6 +44,7 @@ export function ContactSection({ company }: ContactSectionProps) {
       setEmail('');
       setPhone('');
       setMessage('');
+      setLgpdConsent(false);
       setFeedback({
         type: 'success',
         text: 'Solicitação recebida! Nossa equipe comercial retornará em breve.',
@@ -216,6 +218,22 @@ export function ContactSection({ company }: ContactSectionProps) {
                 className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all"
               />
             </div>
+
+            <label className="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+              <input
+                type="checkbox"
+                required
+                checked={lgpdConsent}
+                onChange={(e) => setLgpdConsent(e.target.checked)}
+                className="mt-0.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              />
+              <span>
+                Concordo com o tratamento dos meus dados pessoais pela {company.name} exclusivamente
+                para retorno comercial desta solicitação de orçamento, conforme a{' '}
+                <strong>LGPD (Lei nº 13.709/2018)</strong>. Posso solicitar a exclusão dos meus
+                dados a qualquer momento pelo e-mail {company.email}.
+              </span>
+            </label>
 
             {feedback && (
               <div
