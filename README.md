@@ -63,4 +63,13 @@ Documentação Swagger da API disponível em `http://localhost:3001/api/docs`.
 - [x] **Etapa 1** — Landing Page institucional responsiva, Auth/RBAC, CRUD institucional e Painel Admin básico
 - [x] **Etapa 2** — Integração Google Calendar, sincronização, cards, filtros e detalhamento
 - [x] **Etapa 3** — Pipeline de Agentes de IA gratuitos, campanha semanal, aprovação e Hero dinâmica
-- [ ] **Etapa 4** — Integrações YouTube & Instagram com cache/resiliência e cenário de demonstração
+- [x] **Etapa 4** — Integrações YouTube & Instagram com cache/resiliência e cenário de demonstração
+
+## Roteiro de Demonstração Integrada (Seção 15 do Projeto)
+
+1. Acesse o Painel Administrativo em `http://localhost:3000/admin` (`admin@eventos.com` / `admin123`).
+2. Na aba **Agenda (Calendar)**, clique em **Sincronizar Agora** (em Modo Demonstração ou com seu Google Calendar ID + API Key) para importar os eventos da semana (*Congresso de Tecnologia e Inovação*, *Feira de Negócios e Empreendedorismo*, *Festival de Música Lumina*).
+3. Na aba **Campanhas & IA**, escolha os provedores gratuitos (`mock`, `gemini`, `groq`, `pollinations` ou `huggingface`), clique em **Gerar Campanha Semanal Agora**, revise a arte + chamada geradas pelos 4 agentes e clique em **Aprovar e Publicar na Hero**.
+4. Na aba **Redes Sociais**, clique em **Sincronizar YouTube** e **Sincronizar Instagram** (ou informe suas chaves reais).
+5. Abra `http://localhost:3000` e verifique: Hero Section atualizada, cards cronológicos de Próximos Eventos com filtros e modal, Galeria Bento com lightbox, vídeos do YouTube com player oficial incorporado, feed do Instagram e formulário de orçamento.
+6. Confira na aba **Auditoria** (perfil `ADMIN`) o histórico completo de operações e na aba **Campanhas & IA** o monitoramento de execuções e custos (`US$ 0.00`).
