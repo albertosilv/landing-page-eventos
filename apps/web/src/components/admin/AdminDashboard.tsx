@@ -14,9 +14,11 @@ import {
   LogOut,
   Plus,
   ShieldCheck,
+  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { CalendarAdminTab } from './CalendarAdminTab';
+import { CampaignsAdminTab } from './CampaignsAdminTab';
 import type { CompanyData, GalleryData, LandingData, ServiceData } from '@/lib/api';
 import {
   adminFetch,
@@ -26,7 +28,15 @@ import {
   type AdminUser,
 } from '@/lib/admin-auth';
 
-type Tab = 'overview' | 'company' | 'calendar' | 'services' | 'gallery' | 'leads' | 'audit';
+type Tab =
+  | 'overview'
+  | 'company'
+  | 'calendar'
+  | 'campaigns'
+  | 'services'
+  | 'gallery'
+  | 'leads'
+  | 'audit';
 
 interface LeadItem {
   id: string;
@@ -215,6 +225,7 @@ export function AdminDashboard() {
     { id: 'overview', label: 'Visão Geral', icon: LayoutDashboard },
     { id: 'company', label: 'Empresa & Identidade', icon: Building2 },
     { id: 'calendar', label: 'Agenda (Calendar)', icon: Calendar },
+    { id: 'campaigns', label: 'Campanhas & IA', icon: Sparkles },
     { id: 'services', label: 'Serviços', icon: Briefcase },
     { id: 'gallery', label: 'Galeria', icon: ImageIcon },
     { id: 'leads', label: 'Orçamentos', icon: ClipboardList },
@@ -308,13 +319,14 @@ export function AdminDashboard() {
               <p className="font-semibold text-white">Status dos módulos:</p>
               <p>✅ Etapa 1: Landing Page institucional, Auth/RBAC e CRUD administrativo.</p>
               <p>✅ Etapa 2: Integração e sincronização com Google Calendar (aba Agenda).</p>
-              <p>• Etapa 3: Pipeline semanal de Agentes de IA gratuitos, aprovação e Hero dinâmica.</p>
+              <p>✅ Etapa 3: Pipeline semanal de Agentes de IA gratuitos, aprovação e Hero dinâmica.</p>
               <p>• Etapa 4: Integrações YouTube Data API e Instagram Graph API.</p>
             </div>
           </div>
         )}
 
         {tab === 'calendar' && <CalendarAdminTab user={user} onNotice={setNotice} />}
+        {tab === 'campaigns' && <CampaignsAdminTab user={user} onNotice={setNotice} />}
 
         {tab === 'company' && company && (
           <form onSubmit={handleSaveCompany} className="space-y-5">
