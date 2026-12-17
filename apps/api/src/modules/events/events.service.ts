@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { EventStatus, Prisma } from '@prisma/client';
+import { decryptJson, encryptJson } from '../../common/security/crypto.util';
 import { AuditService } from '../audit/audit.service';
 import { ListEventsQueryDto, UpdateCalendarConfigDto } from './dto/events.dto';
 import { EventsRepository } from './events.repository';
@@ -102,7 +103,7 @@ export class EventsService {
     await this.repository.upsertCalendarIntegrationConfig({
       enabled: dto.enabled ?? current?.enabled ?? true,
       configJson: nextConfig as Prisma.InputJsonValue,
-      encryptedSecrets: JSON.stringify(nextSecrets),
+      encryptedSecrets: encryptJson(nextSecrets as Record<string, unknown>),
     });
 
     await this.auditService.log({
@@ -197,11 +198,6 @@ export class EventsService {
   }
 
   private parseSecrets(raw?: string | null): StoredCalendarSecrets {
-    if (!raw) return {};
-    try {
-      return JSON.parse(raw) as StoredCalendarSecrets;
-    } catch {
-      return {};
-    }
+    return decryptJson<StoredCalendarSecrets>(raw);
   }
 }

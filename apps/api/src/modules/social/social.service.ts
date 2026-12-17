@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { IntegrationProvider, Prisma, SocialProvider } from '@prisma/client';
+import { decryptJson, encryptJson } from '../../common/security/crypto.util';
 import { AuditService } from '../audit/audit.service';
 import { UpdateInstagramConfigDto, UpdateYouTubeConfigDto } from './dto/social.dto';
 import {
@@ -219,7 +220,7 @@ export class SocialService {
       enabled: dto.enabled ?? current?.enabled ?? true,
       itemsLimit: dto.itemsLimit ?? current?.itemsLimit ?? 3,
       configJson: nextJson as Prisma.InputJsonValue,
-      encryptedSecrets: JSON.stringify(nextSecrets),
+      encryptedSecrets: encryptJson(nextSecrets as Record<string, unknown>),
     });
 
     await this.auditService.log({
@@ -251,7 +252,7 @@ export class SocialService {
       enabled: dto.enabled ?? current?.enabled ?? true,
       itemsLimit: dto.itemsLimit ?? current?.itemsLimit ?? 4,
       configJson: nextJson as Prisma.InputJsonValue,
-      encryptedSecrets: JSON.stringify(nextSecrets),
+      encryptedSecrets: encryptJson(nextSecrets as Record<string, unknown>),
     });
 
     await this.auditService.log({
@@ -265,11 +266,6 @@ export class SocialService {
   }
 
   private parseSecrets<T>(raw?: string | null): T {
-    if (!raw) return {} as T;
-    try {
-      return JSON.parse(raw) as T;
-    } catch {
-      return {} as T;
-    }
+    return decryptJson<T>(raw);
   }
 }
